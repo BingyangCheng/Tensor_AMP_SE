@@ -1,6 +1,6 @@
 # Rigorous State Evolution for General-Core Asymmetric Multilinear AMP
 
-**Accepted at ICLR 2027** · [arXiv:2612.32051](https://arxiv.org/abs/2612.32051) · [PDF](https://arxiv.org/pdf/2612.32051) · [Reproduction guide](docs/REPRODUCING.md) · [Lean proof](lean/README.md) · [Citation](#citation) · [Related work](#related-work)
+**Accepted at ICLR 2027** · [Project page](https://bingyangcheng.github.io/tensor-amp/) · [arXiv:2612.32051](https://arxiv.org/abs/2612.32051) · [PDF](https://arxiv.org/pdf/2612.32051) · [Reproduction guide](docs/REPRODUCING.md) · [Lean proof](lean/README.md) · [Citation](#citation) · [Related work](#related-work)
 
 Bingyang Cheng¹, Zhongtao Chen¹, Wei Zuo¹, Lei Cheng², Edmund Y. Lam¹, Yik-Chung WU¹
 
