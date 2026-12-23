@@ -1,0 +1,2 @@
+mode_count,channel_dimension,target_exponent,fit_slope,fit_r_squared,population_ratio_limit,fit_ratio_min,fit_ratio_max,min_k_eigenvalue,dominant_mode_at_limit,max_core_homogeneity_error,fit_min_epsilon,fit_max_epsilon,slope_tolerance,passed
+4,2,3,2.99999996692699,1,0.697405340925833,0.69740517500151,0.697405340925833,1.50123072362943,1,3.79436301532243e-16,0.001,0.1,0.002,1

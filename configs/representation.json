@@ -1,0 +1,85 @@
+{
+  "name": "representation",
+  "representation": {
+    "dimension_sets": [
+      [
+        36,
+        45,
+        54
+      ],
+      [
+        48,
+        60,
+        72
+      ],
+      [
+        72,
+        90,
+        108
+      ],
+      [
+        96,
+        120,
+        144
+      ],
+      [
+        120,
+        150,
+        180
+      ]
+    ],
+    "nu": 0.5,
+    "gamma": 0.7,
+    "horizon": 5,
+    "se_samples": 120000,
+    "se_seed": 9501,
+    "seeds": [
+      9511,
+      9512,
+      9513,
+      9514,
+      9515,
+      9516,
+      9517,
+      9518,
+      9519,
+      9520,
+      9521,
+      9522
+    ],
+    "initialization": {
+      "type": "mismatched",
+      "mix": [
+        [
+          0.6,
+          0.2
+        ],
+        [
+          -0.15,
+          0.4
+        ]
+      ],
+      "noise_scale": 0.5
+    },
+    "denoiser": {
+      "type": "tanh",
+      "weight": [
+        [
+          0.68,
+          0.28
+        ],
+        [
+          -0.22,
+          0.6
+        ]
+      ],
+      "amplitude": 1.35
+    },
+    "probe_vector": [
+      0.8,
+      -0.6
+    ],
+    "probe_noise_variance": 0.25,
+    "rank_tolerance": 1e-06
+  }
+}

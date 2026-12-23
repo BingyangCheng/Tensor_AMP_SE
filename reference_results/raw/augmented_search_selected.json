@@ -1,0 +1,37 @@
+{
+  "label": "anisotropic_cross_coupled",
+  "nu": 0.55,
+  "gamma": 1,
+  "initialization": {
+    "type": "mismatched",
+    "mix": [
+      [
+        0.08,
+        0.62
+      ],
+      [
+        -0.48,
+        0.12
+      ]
+    ],
+    "noise_scale": 0.95
+  },
+  "denoiser": {
+    "type": "tanh",
+    "weight": [
+      [
+        0.82,
+        0.48
+      ],
+      [
+        -0.38,
+        0.74
+      ]
+    ],
+    "amplitude": 1.15
+  },
+  "search_config": "configs/augmented_search.json",
+  "search_score": 2.8510204759036717,
+  "search_full_error": 0.23434374173030129,
+  "search_reduced_error": 0.66811880607297069
+}

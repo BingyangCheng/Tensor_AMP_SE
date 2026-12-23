@@ -1,0 +1,2 @@
+n_starts,n_success,best_clean_nrmse,median_clean_nrmse,mean_clean_nrmse,std_clean_nrmse
+20,20,0.0250485609097636,0.0250485724662305,0.0250485716255852,4.59341551405535e-09

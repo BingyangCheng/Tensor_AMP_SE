@@ -1,0 +1,52 @@
+{
+  "name": "reaction_factorization_confirmatory",
+  "dimension_sets": [
+    [
+      24,
+      30,
+      36
+    ],
+    [
+      48,
+      60,
+      72
+    ],
+    [
+      72,
+      90,
+      108
+    ],
+    [
+      96,
+      120,
+      144
+    ],
+    [
+      120,
+      150,
+      180
+    ]
+  ],
+  "nu": 0.6,
+  "gamma": 0.7,
+  "iterate_correlation": 0.65,
+  "field_signal_scale": 0.45,
+  "field_noise_scale": 0.8,
+  "seeds": [
+    4201,
+    4202,
+    4203,
+    4204,
+    4205,
+    4206,
+    4207,
+    4208,
+    4209,
+    4210,
+    4211,
+    4212
+  ],
+  "warmups": 4,
+  "repeats": 20,
+  "timing_batch": 3
+}

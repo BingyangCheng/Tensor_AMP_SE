@@ -1,0 +1,72 @@
+{
+  "name": "surrogate_ranking_nu06",
+  "schema_version": 1,
+  "protocol": "../../docs/REPRODUCING.md",
+  "base_model_config": "surrogate_model.json",
+  "model_overrides": {
+    "nu": 0.6
+  },
+  "frozen_before_formal_run": true,
+  "candidate_family": {
+    "count": 64,
+    "generation_seed": 11001,
+    "weight_distribution": {
+      "kind": "iid_uniform",
+      "low": -1.0,
+      "high": 1.0
+    },
+    "amplitude_distribution": {
+      "kind": "uniform",
+      "low": 0.55,
+      "high": 1.75
+    }
+  },
+  "surrogate_validation": {
+    "sample_count_per_mode": 65536,
+    "seeds": [
+      12101,
+      12102,
+      12103
+    ]
+  },
+  "deployment": {
+    "test_mode_sizes": [
+      [
+        48,
+        60,
+        72
+      ],
+      [
+        72,
+        90,
+        108
+      ],
+      [
+        120,
+        150,
+        180
+      ]
+    ],
+    "test_seeds": [
+      12201,
+      12202,
+      12203,
+      12204,
+      12205,
+      12206,
+      12207,
+      12208
+    ],
+    "se_reference_samples_per_mode": 120000,
+    "se_reference_seeds": [
+      12151,
+      12152,
+      12153
+    ]
+  },
+  "analysis": {
+    "top_k": 8,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 12301
+  }
+}

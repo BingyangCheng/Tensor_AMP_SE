@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "purpose": "SE surrogate versus finite deployment analysis",
+  "config": "python/configs/surrogate_ranking_nu06.json",
+  "candidate_count": 64,
+  "metrics": [
+    {
+      "label": "size_1",
+      "candidate_count": 64,
+      "pearson": 0.9773649372397006,
+      "spearman": 0.9755036630036629,
+      "top_k": 8,
+      "top_k_overlap": 6,
+      "top_k_overlap_hypergeometric_p_value": 9.843509308303822e-06,
+      "se_best_map_zero_based_index": 32,
+      "se_best_finite_rank": 2,
+      "se_best_finite_relative_regret": 0.0012387297293674107,
+      "pearson_95_interval": [
+        0.9659190695639709,
+        0.9876308694003385
+      ],
+      "spearman_95_interval": [
+        0.9398782399627454,
+        0.9895086278334206
+      ],
+      "valid_bootstrap_repetitions": 5000,
+      "se_best_map_name": "surrogate_033"
+    },
+    {
+      "label": "size_2",
+      "candidate_count": 64,
+      "pearson": 0.9984429770922518,
+      "spearman": 0.9786630036630036,
+      "top_k": 8,
+      "top_k_overlap": 6,
+      "top_k_overlap_hypergeometric_p_value": 9.843509308303822e-06,
+      "se_best_map_zero_based_index": 32,
+      "se_best_finite_rank": 1,
+      "se_best_finite_relative_regret": 0.0,
+      "pearson_95_interval": [
+        0.9974533103920986,
+        0.9991867531624063
+      ],
+      "spearman_95_interval": [
+        0.9334996571322021,
+        0.9976175285742424
+      ],
+      "valid_bootstrap_repetitions": 5000,
+      "se_best_map_name": "surrogate_033"
+    },
+    {
+      "label": "size_3",
+      "candidate_count": 64,
+      "pearson": 0.9975196200151092,
+      "spearman": 0.9769230769230768,
+      "top_k": 8,
+      "top_k_overlap": 6,
+      "top_k_overlap_hypergeometric_p_value": 9.843509308303822e-06,
+      "se_best_map_zero_based_index": 32,
+      "se_best_finite_rank": 2,
+      "se_best_finite_relative_regret": 0.0025691341983993814,
+      "pearson_95_interval": [
+        0.996179465725534,
+        0.9985768992415823
+      ],
+      "spearman_95_interval": [
+        0.9309524708983883,
+        0.9981683173153079
+      ],
+      "valid_bootstrap_repetitions": 5000,
+      "se_best_map_name": "surrogate_033"
+    },
+    {
+      "label": "size_average",
+      "candidate_count": 64,
+      "pearson": 0.9987162132941055,
+      "spearman": 0.9873168498168498,
+      "top_k": 8,
+      "top_k_overlap": 7,
+      "top_k_overlap_hypergeometric_p_value": 1.0144221073305366e-07,
+      "se_best_map_zero_based_index": 32,
+      "se_best_finite_rank": 1,
+      "se_best_finite_relative_regret": 0.0,
+      "pearson_95_interval": [
+        0.9974101109648887,
+        0.9995004675619503
+      ],
+      "spearman_95_interval": [
+        0.9576101715617706,
+        0.9985331547142854
+      ],
+      "valid_bootstrap_repetitions": 5000,
+      "se_best_map_name": "surrogate_033"
+    }
+  ],
+  "cross_language_se_audit": {
+    "pearson": 0.9999822867155743,
+    "spearman": 0.9998168498168497,
+    "maximum_absolute_loss_difference": 0.021151456951130854
+  }
+}

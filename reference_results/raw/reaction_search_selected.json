@@ -1,0 +1,37 @@
+{
+  "label": "larger_amplitude",
+  "nu": 0.5,
+  "gamma": 0.7,
+  "initialization": {
+    "type": "mismatched",
+    "mix": [
+      [
+        0.6,
+        0.2
+      ],
+      [
+        -0.15,
+        0.4
+      ]
+    ],
+    "noise_scale": 0.5
+  },
+  "denoiser": {
+    "type": "tanh",
+    "weight": [
+      [
+        0.68,
+        0.28
+      ],
+      [
+        -0.22,
+        0.6
+      ]
+    ],
+    "amplitude": 1.35
+  },
+  "search_config": "configs/reaction_search.json",
+  "field_separation_ratio": 3.3833020320451506,
+  "trajectory_separation_ratio": 1.8439934965222127,
+  "terminal_k_scale": 13.229594317580959
+}

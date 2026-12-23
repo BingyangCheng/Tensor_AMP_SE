@@ -1,0 +1,23 @@
+{
+  "name": "paper",
+  "mode_ratios": [4, 5, 6],
+  "nu": 0.6,
+  "channel_dimension": 2,
+  "core": {
+    "kind": "mixed",
+    "dimensions": [2, 2, 2],
+    "gamma": 0.7
+  },
+  "denoiser": {
+    "type": "tanh",
+    "weight": [[0.62, 0.24], [-0.18, 0.56]],
+    "amplitude": 1.0
+  },
+  "epsilons": [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3],
+  "fit_min_epsilon": 0.0001,
+  "fit_max_epsilon": 0.1,
+  "integration_absolute_tolerance": 1e-13,
+  "integration_relative_tolerance": 1e-12,
+  "slope_tolerance": 0.001,
+  "positivity_tolerance": 1e-10
+}

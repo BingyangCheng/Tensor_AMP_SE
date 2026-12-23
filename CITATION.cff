@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this code or the Lean proof, please cite the arXiv preprint (arXiv:2612.32051)."
+title: "Tensor AMP and State Evolution"
+type: software
+authors:
+  - given-names: Bingyang
+    family-names: Cheng
+    affiliation: The University of Hong Kong
+  - given-names: Zhongtao
+    family-names: Chen
+    affiliation: The University of Hong Kong
+  - given-names: Wei
+    family-names: Zuo
+    affiliation: The University of Hong Kong
+  - given-names: Lei
+    family-names: Cheng
+    affiliation: Zhejiang University
+  - given-names: Edmund Y.
+    family-names: Lam
+    affiliation: The University of Hong Kong
+  - given-names: Yik-Chung
+    family-names: WU
+    affiliation: The University of Hong Kong
+repository-code: "https://github.com/BingyangCheng/Tensor_AMP_SE"
+license: MIT
+preferred-citation:
+  type: article
+  status: preprint
+  title: "Rigorous State Evolution for General-Core Asymmetric Multilinear AMP"
+  authors:
+    - given-names: Bingyang
+      family-names: Cheng
+      affiliation: The University of Hong Kong
+    - given-names: Zhongtao
+      family-names: Chen
+      affiliation: The University of Hong Kong
+    - given-names: Wei
+      family-names: Zuo
+      affiliation: The University of Hong Kong
+    - given-names: Lei
+      family-names: Cheng
+      affiliation: Zhejiang University
+    - given-names: Edmund Y.
+      family-names: Lam
+      affiliation: The University of Hong Kong
+    - given-names: Yik-Chung
+      family-names: WU
+      affiliation: The University of Hong Kong
+  journal: "arXiv"
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.32051"
+  url: "https://arxiv.org/abs/2612.32051"

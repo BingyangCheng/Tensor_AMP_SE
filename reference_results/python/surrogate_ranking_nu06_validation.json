@@ -1,0 +1,4183 @@
+{
+  "schema_version": 1,
+  "purpose": "Frozen-map SE surrogate validation",
+  "source_config_path": "python/configs/surrogate_ranking_nu06.json",
+  "base_model_config": "python/configs/surrogate_model.json",
+  "base_model": {
+    "mode_sizes_for_se": [
+      48,
+      60,
+      72
+    ],
+    "nu": 0.5,
+    "gamma": 0.7,
+    "horizon": 3,
+    "initialization_mix": [
+      [
+        0.6,
+        0.2
+      ],
+      [
+        -0.15,
+        0.4
+      ]
+    ],
+    "initialization_noise_scale": 0.5
+  },
+  "model_overrides": {
+    "nu": 0.6
+  },
+  "model": {
+    "mode_sizes_for_se": [
+      48,
+      60,
+      72
+    ],
+    "nu": 0.6,
+    "gamma": 0.7,
+    "horizon": 3,
+    "initialization_mix": [
+      [
+        0.6,
+        0.2
+      ],
+      [
+        -0.15,
+        0.4
+      ]
+    ],
+    "initialization_noise_scale": 0.5
+  },
+  "deployment": {
+    "test_mode_sizes": [
+      [
+        48,
+        60,
+        72
+      ],
+      [
+        72,
+        90,
+        108
+      ],
+      [
+        120,
+        150,
+        180
+      ]
+    ],
+    "test_seeds": [
+      12201,
+      12202,
+      12203,
+      12204,
+      12205,
+      12206,
+      12207,
+      12208
+    ],
+    "se_reference_samples_per_mode": 120000,
+    "se_reference_seeds": [
+      12151,
+      12152,
+      12153
+    ]
+  },
+  "maps": [
+    {
+      "map_index": 1,
+      "name": "surrogate_001",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.5382920704862504,
+            -0.518520914312778
+          ],
+          [
+            0.6846091378911863,
+            -0.776200005830201
+          ]
+        ],
+        "amplitude": 1.5243069756929253
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.7642965011903655,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.4171306550621778,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.722211554074113,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.41599250213631195,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.7114118312670783,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.42424092770692906,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.7326399621771853,
+        "loss_standard_deviation": 0.027942098165616214,
+        "wall_seconds": 0.25967537500036997
+      }
+    },
+    {
+      "map_index": 2,
+      "name": "surrogate_002",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.4303694847169579,
+            -0.7447735665138528
+          ],
+          [
+            -0.6290229067096265,
+            -0.1340273914723089
+          ]
+        ],
+        "amplitude": 0.6744464508361898
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0282782477325279,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.5423970025268384e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0217783105631677,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.5113866414430907e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.024979726524314,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.5043425721108889e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.025012094940003,
+        "loss_standard_deviation": 0.003250089473715774,
+        "wall_seconds": 0.24333287500121514
+      }
+    },
+    {
+      "map_index": 3,
+      "name": "surrogate_003",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.15097173697511357,
+            0.8519333225360441
+          ],
+          [
+            -0.5997541504622297,
+            0.23130221239845916
+          ]
+        ],
+        "amplitude": 0.5741483353077504
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0010359840759582,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0010650334220208e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9964168830608767,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0010178493829977e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0014224883204463,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0010319952157568e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9996251184857604,
+        "loss_standard_deviation": 0.0027851260813221367,
+        "wall_seconds": 0.24292425000021467
+      }
+    },
+    {
+      "map_index": 4,
+      "name": "surrogate_004",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.8033608385489885,
+            -0.31411641614501806
+          ],
+          [
+            -0.5470984437419844,
+            0.4489291182603461
+          ]
+        ],
+        "amplitude": 1.498605439112847
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.808540300816451,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.3333738503776472,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.77159190432168,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.35723633311604336,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.731265206029389,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.3852924354599335,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.770465803722507,
+        "loss_standard_deviation": 0.03864985311106559,
+        "wall_seconds": 0.24724300000161747
+      }
+    },
+    {
+      "map_index": 5,
+      "name": "surrogate_005",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.39105358535975965,
+            -0.11213947799715385
+          ],
+          [
+            0.9101110607446146,
+            0.8488905859189091
+          ]
+        ],
+        "amplitude": 1.16428237085067
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.5148266395625039,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005668062203915187,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.5329702836680046,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005717377218522947,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.5432614934877373,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0057487807870764,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.5303528055727487,
+        "loss_standard_deviation": 0.01439700049043898,
+        "wall_seconds": 0.24654287500015926
+      }
+    },
+    {
+      "map_index": 6,
+      "name": "surrogate_006",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.542275364976778,
+            0.2785311552002212
+          ],
+          [
+            -0.09568056091415644,
+            -0.7230779714997972
+          ]
+        ],
+        "amplitude": 1.3341838604291993
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.4700528865437517,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.021962563926577316,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.385842013371741,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.021824126724466937,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.377788449250254,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.022626095238738132,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.411227783055249,
+        "loss_standard_deviation": 0.051102931169254094,
+        "wall_seconds": 0.2460382919998665
+      }
+    },
+    {
+      "map_index": 7,
+      "name": "surrogate_007",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.7938817257410944,
+            0.39476769791447563
+          ],
+          [
+            -0.9305671427918876,
+            0.9761834286559274
+          ]
+        ],
+        "amplitude": 0.5586722269674544
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0009606116293568,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3470335134581306e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9963553528805423,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3293591732335773e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.001359027718723,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3353854442833928e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.999558330742874,
+        "loss_standard_deviation": 0.0027810041774522167,
+        "wall_seconds": 0.243465916999412
+      }
+    },
+    {
+      "map_index": 8,
+      "name": "surrogate_008",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.3642131218798752,
+            -0.006119975793905441
+          ],
+          [
+            0.05123843407058004,
+            -0.7515194962770033
+          ]
+        ],
+        "amplitude": 1.0426920354401592
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.2269532429194676,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.3032394503054788e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.2015392068932507,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.0084946002084963e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.2001570510646642,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.9592427517725e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.2095498336257942,
+        "loss_standard_deviation": 0.015087630031451712,
+        "wall_seconds": 0.2500955409996095
+      }
+    },
+    {
+      "map_index": 9,
+      "name": "surrogate_009",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.6975207578297242,
+            -0.9773128995767151
+          ],
+          [
+            0.492660767608444,
+            0.42792135588026836
+          ]
+        ],
+        "amplitude": 1.3904917592586212
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.2626705225826775,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.24711436291342212,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.2566961654730107,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.24525758701385075,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.240360259431912,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.2507570794711958,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.2532423158292,
+        "loss_standard_deviation": 0.011549189083465616,
+        "wall_seconds": 0.24337291600022581
+      }
+    },
+    {
+      "map_index": 10,
+      "name": "surrogate_010",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.46924984007532156,
+            -0.6782117561033754
+          ],
+          [
+            -0.6552495395819002,
+            0.635014772600075
+          ]
+        ],
+        "amplitude": 0.9184406153966548
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0016669472232347,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.067158459638677e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9970213348581362,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0608599731371861e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.001917032937059,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0684547041569127e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.00020177167281,
+        "loss_standard_deviation": 0.002757175994593758,
+        "wall_seconds": 0.3157614579977235
+      }
+    },
+    {
+      "map_index": 11,
+      "name": "surrogate_011",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.28597477541950034,
+            -0.3344712121761064
+          ],
+          [
+            0.7326314966353573,
+            0.8148831998110715
+          ]
+        ],
+        "amplitude": 0.8612793700207246
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9708932853415885,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0309258325292737e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9717207794984225,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.024432439315631e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.9770235725143058,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0260560647867044e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9732125457847722,
+        "loss_standard_deviation": 0.0033262787307760384,
+        "wall_seconds": 0.24832858299851068
+      }
+    },
+    {
+      "map_index": 12,
+      "name": "surrogate_012",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.2393361503473197,
+            -0.6553655861735426
+          ],
+          [
+            -0.29490340383884317,
+            0.4845636222022258
+          ]
+        ],
+        "amplitude": 1.031448398150425
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0011286592693143,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0006966860228843e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9965061363727125,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0006511225256491e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.001497261591088,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0007521015536445e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997106857443715,
+        "loss_standard_deviation": 0.0027813341087425743,
+        "wall_seconds": 0.24477679100164096
+      }
+    },
+    {
+      "map_index": 13,
+      "name": "surrogate_013",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.7787413495613691,
+            -0.043261162154014876
+          ],
+          [
+            -0.6746055665633184,
+            0.9395207769976686
+          ]
+        ],
+        "amplitude": 1.7312492379076165
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.9652830747288283,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.4171306550621778,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.984249311694811,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.41599250213631195,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.9887481827036937,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.42424092770692906,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.9794268563757775,
+        "loss_standard_deviation": 0.012453709469313824,
+        "wall_seconds": 0.24865375000081258
+      }
+    },
+    {
+      "map_index": 14,
+      "name": "surrogate_014",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.7916431557641306,
+            -0.9734808321826338
+          ],
+          [
+            0.5642120302013591,
+            -0.5554504542057754
+          ]
+        ],
+        "amplitude": 1.5468734479161115
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.8733667607692257,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005561656332332494,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.8693952936506286,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0055418009040569685,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.8564519815517984,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005555191067189418,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.8664046786572173,
+        "loss_standard_deviation": 0.008845070521069308,
+        "wall_seconds": 0.2698279159994854
+      }
+    },
+    {
+      "map_index": 15,
+      "name": "surrogate_015",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.171800094799075,
+            -0.5802317780459043
+          ],
+          [
+            0.24827139902380746,
+            0.36309593188823586
+          ]
+        ],
+        "amplitude": 0.8266903898580336
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0011345780540946,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.001194269893234e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9965097952395389,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0011230918594738e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0015024157452785,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0012133985657235e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.999715596346304,
+        "loss_standard_deviation": 0.0027823904639475493,
+        "wall_seconds": 0.24525849999918137
+      }
+    },
+    {
+      "map_index": 16,
+      "name": "surrogate_016",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.15321008201577113,
+            0.05394161399574027
+          ],
+          [
+            0.46814551336761334,
+            0.8822616022117784
+          ]
+        ],
+        "amplitude": 1.603901375631415
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.392562929858665,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.012926274673331623,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.4208607331761276,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.012782673199492278,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.4289784475409193,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.013291988320316427,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.4141340368585706,
+        "loss_standard_deviation": 0.01911697712840916,
+        "wall_seconds": 0.2506156249983178
+      }
+    },
+    {
+      "map_index": 17,
+      "name": "surrogate_017",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.31561712738808256,
+            -0.35920030802086944
+          ],
+          [
+            -0.18567501471769887,
+            -0.10677574776465693
+          ]
+        ],
+        "amplitude": 0.813272786016918
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0011298233997674,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000009585583512e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9965026406985693,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000008841853325e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0014976122288617,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000000911117491e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997100254423995,
+        "loss_standard_deviation": 0.0027837573218435353,
+        "wall_seconds": 0.25683970899990527
+      }
+    },
+    {
+      "map_index": 18,
+      "name": "surrogate_018",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.4652674308522142,
+            0.6065786368845556
+          ],
+          [
+            0.4179364142734936,
+            -0.4829109312398898
+          ]
+        ],
+        "amplitude": 1.5691130863131555
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.090393125417586,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0013044852550514229,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.069779544472413,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0012695789443190832,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.1092827511842005,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0013859285536838503,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.0898184736913996,
+        "loss_standard_deviation": 0.01975787193964371,
+        "wall_seconds": 0.24290291700162925
+      }
+    },
+    {
+      "map_index": 19,
+      "name": "surrogate_019",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.5576017115293079,
+            0.8658044404113909
+          ],
+          [
+            -0.2045942706045205,
+            0.0724606031844881
+          ]
+        ],
+        "amplitude": 1.5044243516909432
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.377260177074449,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.021162415626719666,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.372090193945132,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.020941376022378534,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.3841657203487454,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.021005084432086568,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.3778386971227756,
+        "loss_standard_deviation": 0.006058514551094844,
+        "wall_seconds": 0.24619216700011748
+      }
+    },
+    {
+      "map_index": 20,
+      "name": "surrogate_020",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.297947237413529,
+            0.026029635703676668
+          ],
+          [
+            -0.7609819647399663,
+            0.6326902617951586
+          ]
+        ],
+        "amplitude": 1.6718106280051808
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.7199937818510342,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.003058254257211898,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.6738908919069264,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0027982690772787324,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.6482116992207867,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0026980441340742067,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.6806987909929159,
+        "loss_standard_deviation": 0.03637206983603879,
+        "wall_seconds": 0.24389591699946322
+      }
+    },
+    {
+      "map_index": 21,
+      "name": "surrogate_021",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.2744865380013324,
+            0.5462629679668509
+          ],
+          [
+            0.8160577971851151,
+            -0.23747065586479965
+          ]
+        ],
+        "amplitude": 0.9673332850725791
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.000615276823542,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.6895849232839053e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9959809698214533,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.5449269065218576e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0010945791498511,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.6147184467170037e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9992302752649488,
+        "loss_standard_deviation": 0.0028241675019106418,
+        "wall_seconds": 0.24338145799993072
+      }
+    },
+    {
+      "map_index": 22,
+      "name": "surrogate_022",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.4645286374303186,
+            -0.7695483977772966
+          ],
+          [
+            0.5265548736507604,
+            -0.7620086445784071
+          ]
+        ],
+        "amplitude": 0.8954417003623703
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0238012925108082,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 4.321544629127129e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0172147348101108,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.875287458274167e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0203448234068382,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.7675761745421565e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0204536169092524,
+        "loss_standard_deviation": 0.0032946263226320007,
+        "wall_seconds": 0.24636445800206275
+      }
+    },
+    {
+      "map_index": 23,
+      "name": "surrogate_023",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.017077493555155643,
+            0.2646598738699535
+          ],
+          [
+            -0.7807585258165659,
+            -0.7355416722325394
+          ]
+        ],
+        "amplitude": 0.6221137559377408
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0021102784975302,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0011119879053611e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9973069312973529,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000974879577575e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0022904205546708,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0009853479806993e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.000569210116518,
+        "loss_standard_deviation": 0.002826651749095976,
+        "wall_seconds": 0.24379566700008581
+      }
+    },
+    {
+      "map_index": 24,
+      "name": "surrogate_024",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.3522854484304241,
+            -0.9914568920765272
+          ],
+          [
+            -0.5494670394084413,
+            0.39555208126420793
+          ]
+        ],
+        "amplitude": 1.3389182263107364
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.4171084178097737,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.32800240901403344,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.3859296871297673,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.3203082789947379,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.365538220860436,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.32548796264613705,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.389525441933326,
+        "loss_standard_deviation": 0.025972454500948747,
+        "wall_seconds": 0.24479812500067055
+      }
+    },
+    {
+      "map_index": 25,
+      "name": "surrogate_025",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.5897108348403401,
+            -0.9862168746581577
+          ],
+          [
+            -0.045515301744440295,
+            -0.6119977761064284
+          ]
+        ],
+        "amplitude": 1.161905122004789
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.0951570862481175,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00625930274548285,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.0682004060574175,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.006258135689369197,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.0574802515135624,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0062846610411023685,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.0736125812730326,
+        "loss_standard_deviation": 0.019412745795665577,
+        "wall_seconds": 0.24364533300104085
+      }
+    },
+    {
+      "map_index": 26,
+      "name": "surrogate_026",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.2639970908110907,
+            -0.12616581293279472
+          ],
+          [
+            0.23384729252874048,
+            0.05188341792267592
+          ]
+        ],
+        "amplitude": 1.262858276665291
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.001129746382689,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000000068017217e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9965008183827635,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000000065488921e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0014980012939574,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000000070530978e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997095220198032,
+        "loss_standard_deviation": 0.0027849124210076203,
+        "wall_seconds": 0.24295312499816646
+      }
+    },
+    {
+      "map_index": 27,
+      "name": "surrogate_027",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.802419143384344,
+            0.9918851964860138
+          ],
+          [
+            -0.12042660623189749,
+            -0.005685001622577346
+          ]
+        ],
+        "amplitude": 0.6502652871564207
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0008669144088114,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000014842198622e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9962465242908584,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000014951240967e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0012582228138185,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000016378301919e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.999457220504496,
+        "loss_standard_deviation": 0.0027874196309773604,
+        "wall_seconds": 0.24143137499777367
+      }
+    },
+    {
+      "map_index": 28,
+      "name": "surrogate_028",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.41221295230105937,
+            0.41357646048912744
+          ],
+          [
+            0.10471965256254978,
+            -0.30378048859364903
+          ]
+        ],
+        "amplitude": 1.255785172163566
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9957305946689892,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 7.101484492227218e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9914911383435051,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.608451206227711e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.9966946884102205,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.703454385097663e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9946388071409049,
+        "loss_standard_deviation": 0.002768254563630952,
+        "wall_seconds": 0.24332637499901466
+      }
+    },
+    {
+      "map_index": 29,
+      "name": "surrogate_029",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.1292876914650951,
+            0.011902411613543329
+          ],
+          [
+            -0.6750399661035915,
+            0.7503814199454175
+          ]
+        ],
+        "amplitude": 0.7390550820945814
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0011297138089201,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000000131330157e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9965039449717944,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000001198459746e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0014993959287526,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000000117017252e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997110182364891,
+        "loss_standard_deviation": 0.00278355086378358,
+        "wall_seconds": 0.23939850000169827
+      }
+    },
+    {
+      "map_index": 30,
+      "name": "surrogate_030",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.14028386356174516,
+            0.6089721177937963
+          ],
+          [
+            0.9073994319556502,
+            0.7496539709552263
+          ]
+        ],
+        "amplitude": 1.5831028100189697
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.7667170499399476,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015516951330320583,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.7886994906245044,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015738017586034636,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.803822685705146,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015697092630173398,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.7864130754231993,
+        "loss_standard_deviation": 0.01865818378726768,
+        "wall_seconds": 0.24203316700004507
+      }
+    },
+    {
+      "map_index": 31,
+      "name": "surrogate_031",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.40362987611732803,
+            0.40572242637938216
+          ],
+          [
+            -0.15875410022614278,
+            -0.9855819897049285
+          ]
+        ],
+        "amplitude": 1.0105582007102443
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0016397668771213,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.382250975353068e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9969052582448091,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.127611395829948e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.001861569302406,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 3.289993324476886e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0001355314747788,
+        "loss_standard_deviation": 0.0027996960431731868,
+        "wall_seconds": 0.24077645899888012
+      }
+    },
+    {
+      "map_index": 32,
+      "name": "surrogate_032",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.3051697363696839,
+            -0.23755448170711335
+          ],
+          [
+            -0.5843492267191799,
+            0.15936404342063826
+          ]
+        ],
+        "amplitude": 1.6135404502460386
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0705936842258756,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.4902885007473185e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0613603219590713,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3664784892000126e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0695965829690814,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.4619860608107698e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0671835297180094,
+        "loss_standard_deviation": 0.005067629049357655,
+        "wall_seconds": 0.24956933300200035
+      }
+    },
+    {
+      "map_index": 33,
+      "name": "surrogate_033",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.6157201599789617,
+            0.7759802050150397
+          ],
+          [
+            0.7346032133153693,
+            -0.6143504930698587
+          ]
+        ],
+        "amplitude": 0.800478248279791
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9682316397030801,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015019279838822573,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9661381233246104,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015097682669152487,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.9731858396584689,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0015736104099291898,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9691852008953865,
+        "loss_standard_deviation": 0.003619328057974134,
+        "wall_seconds": 0.2432080409998889
+      }
+    },
+    {
+      "map_index": 34,
+      "name": "surrogate_034",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.7777033343027249,
+            0.7381074822847802
+          ],
+          [
+            -0.02166863782349604,
+            -0.10385229594978718
+          ]
+        ],
+        "amplitude": 1.7217739695180942
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 3.397846646870335,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.5718680583626833e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 3.3864127671923767,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.5663469923570412e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 3.4063673942209043,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.5711383889809e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 3.3968756027612055,
+        "loss_standard_deviation": 0.01001269094491173,
+        "wall_seconds": 0.2438610420031182
+      }
+    },
+    {
+      "map_index": 35,
+      "name": "surrogate_035",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.6077195839107625,
+            -0.24857494745965725
+          ],
+          [
+            -0.9649695827590474,
+            0.5003510790919616
+          ]
+        ],
+        "amplitude": 1.7438390156197952
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 3.5832415179840726,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.4092059408082214,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 3.543412910519583,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.41599250213631195,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 3.4989235067454723,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.42424092770692906,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 3.5418593117497092,
+        "loss_standard_deviation": 0.04218046949313746,
+        "wall_seconds": 0.25790641700223205
+      }
+    },
+    {
+      "map_index": 36,
+      "name": "surrogate_036",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.8119586283835978,
+            0.9403981981990648
+          ],
+          [
+            0.2070167892190502,
+            -0.11593943062120116
+          ]
+        ],
+        "amplitude": 0.7986490481179206
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9856864834708614,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.2883344223933334e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.982042864841636,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.236022319738726e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.988930947589127,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.4457428409266425e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9855534319672081,
+        "loss_standard_deviation": 0.003445968370580177,
+        "wall_seconds": 0.25420608399872435
+      }
+    },
+    {
+      "map_index": 37,
+      "name": "surrogate_037",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.779910884081535,
+            0.7972828045086233
+          ],
+          [
+            0.5650146126929325,
+            0.4903588219505197
+          ]
+        ],
+        "amplitude": 1.4851371889428822
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.6107969064254846,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00013819676241573711,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.627457675476635,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00013890417484521163,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.643067917328436,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00013845772845103583,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.6271074997435186,
+        "loss_standard_deviation": 0.016138355041876256,
+        "wall_seconds": 0.25783133400182123
+      }
+    },
+    {
+      "map_index": 38,
+      "name": "surrogate_038",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.49789306955399826,
+            0.8335422027924324
+          ],
+          [
+            -0.2031706606997281,
+            0.09347614841381757
+          ]
+        ],
+        "amplitude": 1.0690584902884657
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.025533329782989,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0002207734708609354,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.02144651017079,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00020934673676631501,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0308078642637917,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00021148633009747194,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0259292347391902,
+        "loss_standard_deviation": 0.0046932177836105935,
+        "wall_seconds": 0.2541846250023809
+      }
+    },
+    {
+      "map_index": 39,
+      "name": "surrogate_039",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.19906633884904368,
+            -0.7664977541886004
+          ],
+          [
+            -0.6652329407867954,
+            -0.7165586014604195
+          ]
+        ],
+        "amplitude": 1.52041390718212
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 3.5030114686452563,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00855874254051652,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 3.4673315855837394,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.008587664918560037,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 3.4605273988776073,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.008539709936257873,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 3.476956817702201,
+        "loss_standard_deviation": 0.022819024212404743,
+        "wall_seconds": 0.3973702499970386
+      }
+    },
+    {
+      "map_index": 40,
+      "name": "surrogate_040",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.0839762256805463,
+            0.02102914186411864
+          ],
+          [
+            0.9079495750478053,
+            0.8185822305761452
+          ]
+        ],
+        "amplitude": 1.541446923556491
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 2.5045137084407294,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.001197437444103434,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 2.531829052001473,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0012025933987225503,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 2.541383786323235,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0012009429734641257,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 2.5259088489218127,
+        "loss_standard_deviation": 0.019134713589281285,
+        "wall_seconds": 0.5115295420000621
+      }
+    },
+    {
+      "map_index": 41,
+      "name": "surrogate_041",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.2192240350817476,
+            0.7718607438824236
+          ],
+          [
+            -0.17603366117044095,
+            0.468597698839867
+          ]
+        ],
+        "amplitude": 0.807558705735312
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9982936357199259,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0022380864251625e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9939363486049304,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0019699520941138e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.9991725384101553,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0019280631886805e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9971341742450038,
+        "loss_standard_deviation": 0.002804047806824369,
+        "wall_seconds": 0.2635807090009621
+      }
+    },
+    {
+      "map_index": 42,
+      "name": "surrogate_042",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.3241695657120678,
+            0.3874720926169304
+          ],
+          [
+            -0.005840119003679423,
+            0.9879059775289238
+          ]
+        ],
+        "amplitude": 0.6143944345705051
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.001009127759451,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0011089003233835e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9963988473911821,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0010076844293438e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0014006039730277,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0009963760913383e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.999602859707887,
+        "loss_standard_deviation": 0.0027816514160919296,
+        "wall_seconds": 0.7128144159978547
+      }
+    },
+    {
+      "map_index": 43,
+      "name": "surrogate_043",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.1389996806598539,
+            0.5549152249471347
+          ],
+          [
+            0.0730930848989313,
+            -0.9469472876937532
+          ]
+        ],
+        "amplitude": 1.4052703712329253
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0770872172427586,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.6176404706557024e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0588431587642928,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.451460637226456e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0640426096837299,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.5386700969378322e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.066657661896927,
+        "loss_standard_deviation": 0.009398951590455737,
+        "wall_seconds": 0.32012816700080293
+      }
+    },
+    {
+      "map_index": 44,
+      "name": "surrogate_044",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.2954404411688245,
+            0.8171927461873161
+          ],
+          [
+            0.188122006449424,
+            -0.12294721783945883
+          ]
+        ],
+        "amplitude": 1.0189923259176965
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.001254442042365,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0766517434682406e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.996632029841214,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.074672812791071e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0016866180194521,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0837984498785014e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9998576966343437,
+        "loss_standard_deviation": 0.0028018545133567463,
+        "wall_seconds": 0.2675046250005835
+      }
+    },
+    {
+      "map_index": 45,
+      "name": "surrogate_045",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.2157134173255424,
+            0.2862266820352517
+          ],
+          [
+            0.0863520646055882,
+            0.6698382673545298
+          ]
+        ],
+        "amplitude": 1.6726499471425984
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.5230676516691375,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.050868816875145835,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.520861301354319,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.049218051760239655,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.525801116796887,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.051095616741261334,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.5232433566067811,
+        "loss_standard_deviation": 0.0024745905359255817,
+        "wall_seconds": 0.25499129200034076
+      }
+    },
+    {
+      "map_index": 46,
+      "name": "surrogate_046",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.2798653165905993,
+            -0.739689729373951
+          ],
+          [
+            0.049890997105338286,
+            0.8738267071850896
+          ]
+        ],
+        "amplitude": 1.1949543599889805
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0004234560679983,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.7914777037254397e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9964957908393502,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.803452834480521e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0013368168482033,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.1122838438569646e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9994186879185173,
+        "loss_standard_deviation": 0.0025721688281014105,
+        "wall_seconds": 0.24280412499865633
+      }
+    },
+    {
+      "map_index": 47,
+      "name": "surrogate_047",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.9467698296305858,
+            0.8911523281139446
+          ],
+          [
+            0.6630834841884403,
+            0.42784277749127453
+          ]
+        ],
+        "amplitude": 1.1764080007584368
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.587672228695998,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.1658266947557247,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.5887050555880446,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.15277396578185773,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.6126808052525574,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.1479253125917421,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.5963526965122001,
+        "loss_standard_deviation": 0.01414998353797404,
+        "wall_seconds": 0.2515509580007347
+      }
+    },
+    {
+      "map_index": 48,
+      "name": "surrogate_048",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.4374466590936814,
+            0.22099824948010305
+          ],
+          [
+            0.4662738192372129,
+            -0.5956101097617541
+          ]
+        ],
+        "amplitude": 1.317510930378491
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.012330465608344,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.513908482991354e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0060430694437545,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.3826402782192516e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0130195717218637,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.4992412639453434e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0104643689246542,
+        "loss_standard_deviation": 0.0038444289086644132,
+        "wall_seconds": 0.24701391700000386
+      }
+    },
+    {
+      "map_index": 49,
+      "name": "surrogate_049",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.6724200342840754,
+            0.6287558590386444
+          ],
+          [
+            -0.45857387856007925,
+            0.16207350606986792
+          ]
+        ],
+        "amplitude": 1.177095533913287
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.174910625058573,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.1570649113249897e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.166974180462083,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.1337313846580472e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.1703536645079335,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.1318007231492014e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.1707461566761965,
+        "loss_standard_deviation": 0.003982753543077918,
+        "wall_seconds": 0.24634308299937402
+      }
+    },
+    {
+      "map_index": 50,
+      "name": "surrogate_050",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.6350460419603436,
+            -0.7829575026208688
+          ],
+          [
+            0.028677170282984665,
+            0.8191359126244457
+          ]
+        ],
+        "amplitude": 0.8124564276431236
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0017090335546042,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.282565653429691e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9970353634897702,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.1705199873912466e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0020024669330645,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 2.122265985421678e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0002489546591462,
+        "loss_standard_deviation": 0.002786916206099084,
+        "wall_seconds": 0.24398274999839487
+      }
+    },
+    {
+      "map_index": 51,
+      "name": "surrogate_051",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.24609003041716537,
+            -0.5617420012583907
+          ],
+          [
+            0.764447675902223,
+            -0.9177213527389869
+          ]
+        ],
+        "amplitude": 0.888132507355768
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0533399641297956,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00045578327937580306,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0432817054364094,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0004425415021024337,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0452767025268848,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.00045303754872177873,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0472994573643633,
+        "loss_standard_deviation": 0.005325485408408945,
+        "wall_seconds": 0.2469184170004155
+      }
+    },
+    {
+      "map_index": 52,
+      "name": "surrogate_052",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.6701958343347232,
+            -0.43036395606949873
+          ],
+          [
+            0.10002730308923025,
+            0.30624445005399137
+          ]
+        ],
+        "amplitude": 1.0151646024567633
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0004336694908145,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3503628308892593e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9959177877029676,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3327276708356384e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.00039698403275,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.3490480100835236e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9989161470755107,
+        "loss_standard_deviation": 0.002596720171850675,
+        "wall_seconds": 0.24978900000132853
+      }
+    },
+    {
+      "map_index": 53,
+      "name": "surrogate_053",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.12762458057030113,
+            -0.5645050339643749
+          ],
+          [
+            -0.38299347322933985,
+            0.6314910410403443
+          ]
+        ],
+        "amplitude": 0.7010479929446003
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0011546387373336,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0004794223500121e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.996525138739027,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0004865871483366e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0015181758214555,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000546596515052e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997326510992721,
+        "loss_standard_deviation": 0.0027837279785795054,
+        "wall_seconds": 0.24590912500207196
+      }
+    },
+    {
+      "map_index": 54,
+      "name": "surrogate_054",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.7380942558661518,
+            -0.9952691912640852
+          ],
+          [
+            0.7916822653726456,
+            0.5256128661628339
+          ]
+        ],
+        "amplitude": 1.4205345443084527
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.3903542224669951,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.029423763396369682,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.3832227650732396,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.027508108596738925,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.3916288703620996,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.027715444817310215,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.3884019526341114,
+        "loss_standard_deviation": 0.004530360874934884,
+        "wall_seconds": 0.2492466660005448
+      }
+    },
+    {
+      "map_index": 55,
+      "name": "surrogate_055",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.6682150284762185,
+            0.3665094104635056
+          ],
+          [
+            0.3806100899449283,
+            0.4589468296618613
+          ]
+        ],
+        "amplitude": 0.6781115061573486
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 0.9710322672862851,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0979312601841954e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9687081323107997,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0884943274621663e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 0.9755306990692306,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0834946295361951e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9717570328887718,
+        "loss_standard_deviation": 0.0034685469835685806,
+        "wall_seconds": 0.2479479169996921
+      }
+    },
+    {
+      "map_index": 56,
+      "name": "surrogate_056",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.8236412908206234,
+            -0.25575775389312705
+          ],
+          [
+            0.9453492057812733,
+            -0.10037175452965164
+          ]
+        ],
+        "amplitude": 0.9840067636746473
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0013480290892713,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.318412268321478e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9966070474986313,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.035974336524651e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0016252547986775,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 6.47352352005013e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9998601104621935,
+        "loss_standard_deviation": 0.002820643101699233,
+        "wall_seconds": 0.2537426249982673
+      }
+    },
+    {
+      "map_index": 57,
+      "name": "surrogate_057",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.4967698229340707,
+            0.6924040164362879
+          ],
+          [
+            -0.22573267955945253,
+            0.12467112308876627
+          ]
+        ],
+        "amplitude": 0.7252575102612473
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0009839638662394,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000628129758982e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9963688953756776,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000600549568123e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0013889233863864,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0000600045834792e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9995805942094345,
+        "loss_standard_deviation": 0.002788773046037596,
+        "wall_seconds": 0.24833650000073249
+      }
+    },
+    {
+      "map_index": 58,
+      "name": "surrogate_058",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.9024181727227103,
+            -0.40258648719179324
+          ],
+          [
+            0.042395459837083704,
+            -0.03684377278200124
+          ]
+        ],
+        "amplitude": 0.8477485775598816
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0051735160739181,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0601141555231405e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0004798796757286,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0624099495206343e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0054043981497367,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0687730652580878e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.0036859312997946,
+        "loss_standard_deviation": 0.0027789209948044886,
+        "wall_seconds": 0.24722004199793446
+      }
+    },
+    {
+      "map_index": 59,
+      "name": "surrogate_059",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.7047842332532783,
+            -0.9856371026847774
+          ],
+          [
+            -0.6451264797200864,
+            -0.9427717002884295
+          ]
+        ],
+        "amplitude": 1.406393560695566
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 3.100050157839727,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0036233925466447096,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 3.068367530609569,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0036371485121043648,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 3.063955290141905,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.0036189606212167743,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 3.0774576595304004,
+        "loss_standard_deviation": 0.019689659757822577,
+        "wall_seconds": 0.246919583001727
+      }
+    },
+    {
+      "map_index": 60,
+      "name": "surrogate_060",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.7728620292400987,
+            0.36503933857500304
+          ],
+          [
+            -0.9807171075072001,
+            0.24562537809111729
+          ]
+        ],
+        "amplitude": 1.0342570134194906
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.0040395746374537,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005907047917242348,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.999905079687891,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005670196303759558,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0053559818969224,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.005911300361208052,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.003100212074089,
+        "loss_standard_deviation": 0.0028442723572460957,
+        "wall_seconds": 0.24908145899826195
+      }
+    },
+    {
+      "map_index": 61,
+      "name": "surrogate_061",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.13191192186062883,
+            -0.20066661502313177
+          ],
+          [
+            -0.6877172504035436,
+            -0.14503713105667626
+          ]
+        ],
+        "amplitude": 1.205167779921376
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.094660299130035,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 8.805877465019607e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0781201246428493,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 7.956490158994119e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0793507438771366,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 8.027238478851519e-05,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.084043722550007,
+        "loss_standard_deviation": 0.009214791350575895,
+        "wall_seconds": 0.24899866600026144
+      }
+    },
+    {
+      "map_index": 62,
+      "name": "surrogate_062",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            0.227703389797401,
+            0.12177490990249185
+          ],
+          [
+            -0.6571123574574453,
+            -0.604266602725696
+          ]
+        ],
+        "amplitude": 0.8852136881186564
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.032576662841708,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.001276879844978e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 1.0228916863953197,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.000974475561946e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.0274258056908019,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0009933947801447e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 1.027631384975943,
+        "loss_standard_deviation": 0.004845759932521732,
+        "wall_seconds": 0.24676691599961487
+      }
+    },
+    {
+      "map_index": 63,
+      "name": "surrogate_063",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.8773039216292307,
+            -0.9246147352205392
+          ],
+          [
+            0.9604354305541454,
+            0.36052659002553833
+          ]
+        ],
+        "amplitude": 0.6133314685261528
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 1.001128006329161,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.005596284527661e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 0.9964996015570037,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.005189989280252e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 1.001493891575623,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 1.0055681592159605e-06,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 0.9997071664872625,
+        "loss_standard_deviation": 0.002783850317413771,
+        "wall_seconds": 0.24458224999762024
+      }
+    },
+    {
+      "map_index": 64,
+      "name": "surrogate_064",
+      "source": "fixed_baseline",
+      "candidate_family": "iid_uniform_panel",
+      "denoiser": {
+        "type": "tanh",
+        "weight": [
+          [
+            -0.9154522567548153,
+            -0.1359336764436352
+          ],
+          [
+            -0.5283620485405012,
+            0.6694529833933518
+          ]
+        ],
+        "amplitude": 1.7037021238571624
+      },
+      "surrogate_validation": {
+        "sample_count_per_mode": 65536,
+        "seeds": [
+          12101,
+          12102,
+          12103
+        ],
+        "loss_by_seed": [
+          {
+            "seed": 12101,
+            "loss": 3.642786796978305,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.4171306550621778,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12102,
+            "loss": 3.6142526582360204,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.41599250213631195,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          },
+          {
+            "seed": 12103,
+            "loss": 3.5756344007816154,
+            "conditional_clipped_eigenvalue_count": 0,
+            "history_pinv_dropped_eigenvalue_count": 0,
+            "minimum_conditional_eigenvalue_before_clipping": 0.42424092770692906,
+            "eigendecomposition_devices": [
+              "cpu"
+            ]
+          }
+        ],
+        "loss_mean": 3.6108912853319803,
+        "loss_standard_deviation": 0.033702154227724226,
+        "wall_seconds": 0.24842304200137733
+      }
+    }
+  ],
+  "same_weights_across_all_test_sizes": true,
+  "candidate_generation_seed": 11001,
+  "candidate_family": {
+    "count": 64,
+    "generation_seed": 11001,
+    "weight_distribution": {
+      "kind": "iid_uniform",
+      "low": -1.0,
+      "high": 1.0
+    },
+    "amplitude_distribution": {
+      "kind": "uniform",
+      "low": 0.55,
+      "high": 1.75
+    }
+  },
+  "surrogate_validation": {
+    "sample_count_per_mode": 65536,
+    "seeds": [
+      12101,
+      12102,
+      12103
+    ]
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "torch": "2.9.0",
+    "validation_wall_seconds": 16.955346292001195
+  },
+  "frozen_before_formal_run": true,
+  "analysis": {
+    "top_k": 8,
+    "bootstrap_repetitions": 5000,
+    "bootstrap_seed": 12301
+  },
+  "seed_partition": {
+    "validation": [
+      12101,
+      12102,
+      12103
+    ],
+    "deployment_test": [
+      12201,
+      12202,
+      12203,
+      12204,
+      12205,
+      12206,
+      12207,
+      12208
+    ],
+    "deployment_se_reference": [
+      12151,
+      12152,
+      12153
+    ],
+    "candidate_generation": [
+      11001
+    ],
+    "bootstrap": [
+      12301
+    ]
+  }
+}

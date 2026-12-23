@@ -1,0 +1,118 @@
+{
+  "name": "shared_stop",
+  "data": {
+    "file": "data/amino.mat",
+    "expected_dimensions": [
+      5,
+      201,
+      61
+    ],
+    "concentration_labels": [
+      "Trp",
+      "Tyr",
+      "Phe"
+    ]
+  },
+  "rank": 3,
+  "snr_db": [
+    10,
+    20,
+    30
+  ],
+  "noise_seeds": [
+    8401,
+    8402,
+    8403,
+    8404,
+    8405,
+    8406,
+    8407,
+    8408,
+    8409,
+    8410,
+    8411,
+    8412,
+    8413,
+    8414,
+    8415,
+    8416,
+    8417,
+    8418,
+    8419,
+    8420
+  ],
+  "initialization_seeds": [
+    8501,
+    8502,
+    8503,
+    8504,
+    8505,
+    8506,
+    8507,
+    8508,
+    8509,
+    8510,
+    8511,
+    8512,
+    8513,
+    8514,
+    8515,
+    8516,
+    8517,
+    8518,
+    8519,
+    8520
+  ],
+  "initialization_offsets": [
+    0,
+    10000
+  ],
+  "model_mismatch_initialization_seeds": [
+    8601,
+    8602,
+    8603,
+    8604,
+    8605,
+    8606,
+    8607,
+    8608,
+    8609,
+    8610,
+    8611,
+    8612,
+    8613,
+    8614,
+    8615,
+    8616,
+    8617,
+    8618,
+    8619,
+    8620
+  ],
+  "thread_count": 1,
+  "selection": {
+    "criterion": "observed_tensor_nrmse",
+    "charge_all_starts_to_runtime": true,
+    "allow_seed_exclusion": false
+  },
+  "amp": {
+    "max_iters": 1000,
+    "min_iters": 10,
+    "tol_sq": 1e-06,
+    "learn_prior": true,
+    "prior_variance": 1,
+    "onsager_start_iter": 5,
+    "verbose": false
+  },
+  "als": {
+    "max_iters": 1000,
+    "tol": 1e-08
+  },
+  "common_stopping": {
+    "rule": "relative_squared_reconstruction_change",
+    "max_iters": 1000,
+    "min_iters": 10,
+    "tol_sq": 1e-06,
+    "denominator_floor": 1e-10
+  }
+}

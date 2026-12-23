@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+.matplotlib/
+*.asv
+*.log
+matlab_crash_dump*
+/results/
+/python/results/
+/dist/
+/data/*
+!/data/README.md
+/third_party/

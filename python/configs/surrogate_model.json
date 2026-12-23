@@ -1,0 +1,36 @@
+{
+  "name": "surrogate_model",
+  "schema_version": 1,
+  "frozen_before_formal_run": true,
+  "model": {
+    "mode_sizes_for_se": [
+      48,
+      60,
+      72
+    ],
+    "nu": 0.5,
+    "gamma": 0.7,
+    "horizon": 3,
+    "initialization_mix": [
+      [
+        0.6,
+        0.2
+      ],
+      [
+        -0.15,
+        0.4
+      ]
+    ],
+    "initialization_noise_scale": 0.5
+  },
+  "evaluation": {
+    "device": "cpu",
+    "dtype": "float64",
+    "psd": {
+      "jitter": 1e-06,
+      "eigenvalue_floor": 0.0,
+      "pinv_threshold": 1e-10,
+      "eig_device": "cpu"
+    }
+  }
+}

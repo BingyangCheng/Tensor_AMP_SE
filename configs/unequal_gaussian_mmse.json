@@ -1,0 +1,68 @@
+{
+  "name": "unequal_gaussian_mmse",
+  "denoiser_type": "gaussian_mmse",
+  "channel_dimensions": [
+    2,
+    3,
+    4
+  ],
+  "dimension_sets": [
+    [
+      36,
+      45,
+      54
+    ],
+    [
+      72,
+      90,
+      108
+    ],
+    [
+      120,
+      150,
+      180
+    ]
+  ],
+  "nu": 0.6,
+  "horizon": 3,
+  "core_squared_norm": 2.5,
+  "initial_signal_weight": 0.6,
+  "initialization": "matched: rho*A + sqrt(rho*(1-rho))*E",
+  "se_samples": 120000,
+  "se_seeds": [
+    22101,
+    22102
+  ],
+  "finite_seeds": [
+    22201,
+    22202,
+    22203,
+    22204,
+    22205,
+    22206,
+    22207,
+    22208,
+    22209,
+    22210,
+    22211,
+    22212,
+    22213,
+    22214,
+    22215,
+    22216,
+    22217,
+    22218,
+    22219,
+    22220,
+    22221,
+    22222,
+    22223,
+    22224,
+    22225,
+    22226,
+    22227,
+    22228,
+    22229,
+    22230
+  ]
+}

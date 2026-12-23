@@ -1,0 +1,131 @@
+{
+  "name": "reaction_search",
+  "dimensions": [36, 45, 54],
+  "horizon": 5,
+  "se_samples": 30000,
+  "se_seed": 8201,
+  "seeds": [8301, 8302, 8303, 8304, 8305],
+  "variants": ["mixed", "current", "diagonal", "none"],
+  "candidates": [
+    {
+      "label": "baseline",
+      "nu": 0.5,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.68, 0.28], [-0.22, 0.60]],
+        "amplitude": 1.0
+      }
+    },
+    {
+      "label": "larger_amplitude",
+      "nu": 0.5,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.68, 0.28], [-0.22, 0.60]],
+        "amplitude": 1.35
+      }
+    },
+    {
+      "label": "persistent_weight",
+      "nu": 0.5,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.90, 0.32], [-0.25, 0.82]],
+        "amplitude": 1.25
+      }
+    },
+    {
+      "label": "strong_persistent_weight",
+      "nu": 0.5,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[1.05, 0.38], [-0.30, 0.95]],
+        "amplitude": 1.20
+      }
+    },
+    {
+      "label": "stronger_signal",
+      "nu": 0.3,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.82, 0.30], [-0.24, 0.74]],
+        "amplitude": 1.25
+      }
+    },
+    {
+      "label": "strong_initialization",
+      "nu": 0.5,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.82, 0.28], [-0.20, 0.68]],
+        "noise_scale": 0.65
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.86, 0.32], [-0.25, 0.78]],
+        "amplitude": 1.25
+      }
+    },
+    {
+      "label": "mixed_core_persistent",
+      "nu": 0.5,
+      "gamma": 1.0,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.60, 0.20], [-0.15, 0.40]],
+        "noise_scale": 0.50
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.90, 0.32], [-0.25, 0.82]],
+        "amplitude": 1.25
+      }
+    },
+    {
+      "label": "saturated_persistent",
+      "nu": 0.6,
+      "gamma": 0.8,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.70, 0.24], [-0.18, 0.55]],
+        "noise_scale": 0.60
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[1.20, 0.45], [-0.35, 1.10]],
+        "amplitude": 1.30
+      }
+    }
+  ]
+}

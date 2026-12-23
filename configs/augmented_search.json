@@ -1,0 +1,100 @@
+{
+  "name": "augmented_search",
+  "dimensions": [18, 22, 26],
+  "horizon": 4,
+  "se_samples": 12000,
+  "se_seed": 7201,
+  "seeds": [7301, 7302, 7303],
+  "candidates": [
+    {
+      "label": "baseline",
+      "nu": 0.6,
+      "gamma": 0.5,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.55, 0.18], [-0.12, 0.35]],
+        "noise_scale": 0.55
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.62, 0.24], [-0.18, 0.56]],
+        "amplitude": 1.0
+      }
+    },
+    {
+      "label": "independent_unit",
+      "nu": 0.6,
+      "gamma": 0.7,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.0, 0.0], [0.0, 0.0]],
+        "noise_scale": 1.0
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.72, 0.30], [-0.24, 0.66]],
+        "amplitude": 1.0
+      }
+    },
+    {
+      "label": "weak_signal_high_variance",
+      "nu": 0.5,
+      "gamma": 0.8,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.08, 0.02], [-0.01, 0.05]],
+        "noise_scale": 1.2
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.76, 0.34], [-0.27, 0.70]],
+        "amplitude": 1.0
+      }
+    },
+    {
+      "label": "anisotropic_cross_coupled",
+      "nu": 0.55,
+      "gamma": 1.0,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.08, 0.62], [-0.48, 0.12]],
+        "noise_scale": 0.95
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.82, 0.48], [-0.38, 0.74]],
+        "amplitude": 1.15
+      }
+    },
+    {
+      "label": "negative_alignment",
+      "nu": 0.5,
+      "gamma": 0.9,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[-0.35, 0.10], [-0.08, -0.28]],
+        "noise_scale": 0.85
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.78, 0.36], [-0.30, 0.72]],
+        "amplitude": 1.0
+      }
+    },
+    {
+      "label": "large_q_small_m",
+      "nu": 0.45,
+      "gamma": 1.0,
+      "initialization": {
+        "type": "mismatched",
+        "mix": [[0.12, 0.04], [-0.03, 0.08]],
+        "noise_scale": 1.55
+      },
+      "denoiser": {
+        "type": "tanh",
+        "weight": [[0.68, 0.42], [-0.32, 0.64]],
+        "amplitude": 1.1
+      }
+    }
+  ]
+}
